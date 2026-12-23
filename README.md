@@ -1,6 +1,8 @@
 # EKIDEN · 日本大学生中长跑选手比较系统
 
 > 不再只看报名表上的单一 PB —— 用 **289 场正式比赛、2,603 位选手、6,438 条可追溯成绩**，构建直接交手与自动「中间人」跨层对比星图。
+>
+> **在线体验（免安装）**：https://justplayinger.github.io/ekiden-comparison/
 
 ![EKIDEN 交手星图预览](docs/preview_star.png)
 
@@ -22,9 +24,10 @@
 
 > 注：所有场地记录会与选考会均严格按 **具体组别（Heat）** 划分，仅同场同组完赛才计为直接交手。
 
-## 本地快速运行（零依赖）
+## 在线访问与本地运行
 
-本项目前端为纯静态 HTML / CSS / JS，无需安装 Node 依赖或打包构建：
+- **直接在线体验**：打开 https://justplayinger.github.io/ekiden-comparison/ 即可在浏览器中使用（GitHub Pages 托管）。
+- **本地零依赖运行**：本项目前端为纯静态 HTML / CSS / JS，无需安装 Node 依赖或打包构建：
 
 ```bash
 git clone https://github.com/JustPlayinger/ekiden-comparison.git
