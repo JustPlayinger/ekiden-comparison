@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EKIDEN · 交手志</title>
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body data-theme="dark" data-frame="auto">
+  <div class="viewport-shell">
+    <div class="app-frame">
+      <!-- Pure Single-Row Topbar: Brand + Search | 星图·赛事·档案 | 筛选·主题 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand" id="brandHome">
+            <span class="brand-mark">襷</span>
+            <span class="brand-title">EKIDEN</span>
+          </div>
+          <div class="search-wrap" id="searchWrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="+ 搜选手或学校…" autocomplete="off" />
+            <div class="search-dropdown" id="searchDropdown" hidden></div>
+          </div>
+        </div>
+
+        <nav class="preset-nav" id="viewNav">
+          <button type="button" class="preset-btn active" data-view="star">星图</button>
+          <button type="button" class="preset-btn" data-view="races">赛事</button>
+          <button type="button" class="preset-btn" data-view="profile">档案</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="popover-anchor" id="filterAnchor">
+            <button type="button" class="tool-btn" id="filterToggleBtn">
+              筛选 <span class="filter-dot" id="filterDot" hidden></span>
+            </button>
+            <div class="filter-popover" id="filterPopover" hidden>
+              <div class="pop-section">
+                <div class="pop-label">项目</div>
+                <div class="pop-chips" id="categoryFilter">
+                  <button type="button" data-cat="all" class="chip active">全部</button>
+                  <button type="button" data-cat="long" class="chip">长距离</button>
+                  <button type="button" data-cat="road_half" class="chip">半马</button>
+                  <button type="button" data-cat="ekiden" class="chip">驿传</button>
+                  <button type="button" data-cat="track" class="chip">场地</button>
+                  <button type="button" data-cat="mountain" class="chip">山路</button>
+                </div>
+              </div>
+              <div class="pop-section">
+                <div class="pop-label">时间</div>
+                <div class="segmented full" id="windowFilter">
+                  <button type="button" data-win="all" class="active">全部</button>
+                  <button type="button" data-win="365d">近1年</button>
+                  <button type="button" data-win="90d">近90天</button>
+                </div>
+              </div>
+              <div class="pop-section">
+                <div class="pop-label">画幅</div>
+                <div class="segmented full" id="frameToggle">
+                  <button type="button" data-frame="auto" class="active">自适应</button>
+                  <button type="button" data-frame="4x3">4:3</button>
+                  <button type="button" data-frame="9x16">9:16</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="tool-btn" id="themeToggle">
+            <span id="themeLabel">白底</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage + Slide-over Evidence Drawer -->
+      <main class="workspace">
+        <section class="stage" id="stage"></section>
+        <aside class="drawer" id="drawer" aria-hidden="true">
+          <div class="drawer-inner" id="drawerInner"></div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <input type="file" id="portraitUploadInput" accept="image/png,image/webp,image/jpeg" hidden />
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
